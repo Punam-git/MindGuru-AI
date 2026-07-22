@@ -1,0 +1,875 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MindGuru — AI Mental Health &amp; Suicide Prevention</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e5e7eb;
+    --text: #1f2328;
+    --muted: #57606a;
+    --accent: #3b82d4;
+    --secondary: #7c5cd8;
+    --danger: #e53e3e;
+    --green: #2e7d57;
+    --teal: #0d7f7f;
+    --font: -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 60px;
+  }
+  .nav-brand {
+    font-size: 20px; font-weight: 700;
+    color: var(--secondary); letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--secondary); color: #fff;
+    border: none; padding: 8px 20px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #6a4cc0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 40px; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 28px; font-weight: 700; color: var(--text);
+    margin-bottom: 12px; line-height: 1.3;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--muted); margin-bottom: 40px;
+    max-width: 680px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding-top: 140px; padding-bottom: 100px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #f0ecff; color: var(--secondary);
+    font-size: 12px; font-weight: 600; padding: 4px 14px;
+    border-radius: 20px; margin-bottom: 20px;
+    border: 1px solid #d8ccff;
+  }
+  .hero-title {
+    font-size: 42px; font-weight: 800; color: var(--text);
+    line-height: 1.2; margin-bottom: 20px; max-width: 700px;
+  }
+  .hero-title .accent { color: var(--secondary); }
+  .hero-title .accent2 { color: var(--accent); }
+  .hero-desc {
+    font-size: 17px; color: var(--muted); max-width: 620px;
+    margin-bottom: 36px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--secondary); color: #fff;
+    padding: 13px 28px; border-radius: 8px; font-size: 15px;
+    font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #6a4cc0; }
+  .btn-secondary {
+    background: var(--bg); color: var(--text);
+    padding: 13px 28px; border-radius: 8px; font-size: 15px;
+    font-weight: 600; text-decoration: none; border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+    padding-top: 40px; border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-num { font-size: 30px; font-weight: 800; color: var(--secondary); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── CRISIS BANNER ── */
+  .crisis-banner {
+    background: #fff5f5; border: 1.5px solid #fed7d7;
+    border-radius: 10px; padding: 16px 22px;
+    display: flex; align-items: flex-start; gap: 14px; margin-top: 40px;
+  }
+  .crisis-icon {
+    width: 28px; height: 28px; background: var(--danger);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .crisis-icon svg { width: 14px; height: 14px; fill: #fff; }
+  .crisis-title { font-size: 14px; font-weight: 700; color: var(--danger); margin-bottom: 4px; }
+  .crisis-text { font-size: 13px; color: #742a2a; }
+  .crisis-text a { color: var(--danger); font-weight: 700; }
+
+  /* ── FEATURE GRID ── */
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .feature-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .feature-card:hover { border-color: var(--secondary); }
+  .fc-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; flex-shrink: 0;
+  }
+  .fc-icon svg { width: 22px; height: 22px; }
+  .fc-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .fc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 28px; align-items: flex-start;
+    padding: 28px 0; border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--secondary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; flex-shrink: 0;
+  }
+  .step-content h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .step-content p { font-size: 14px; color: var(--muted); }
+  .step-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px; margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .tag-rag { background: #e8f4fd; color: var(--accent); border: 1px solid #bfddfa; }
+  .tag-ai { background: #f0ecff; color: var(--secondary); border: 1px solid #d8ccff; }
+  .tag-alert { background: #fff5f5; color: var(--danger); border: 1px solid #fed7d7; }
+  .tag-human { background: #f0fff4; color: var(--green); border: 1px solid #c6f6d5; }
+  .tag-mind { background: #e6fffa; color: var(--teal); border: 1px solid #b2f5ea; }
+
+  /* ── TECH STACK ── */
+  #tech { background: var(--bg); }
+  .tech-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .tech-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; display: flex;
+    align-items: center; gap: 14px;
+  }
+  .tech-logo {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0; color: #fff;
+  }
+  .tech-name { font-size: 14px; font-weight: 700; color: var(--text); }
+  .tech-role { font-size: 12px; color: var(--muted); }
+
+  /* ── RESOURCES ── */
+  #resources { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .resource-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+  .resource-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 22px;
+  }
+  .resource-card:hover { border-color: var(--accent); }
+  .rc-category {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .rc-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .rc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .rc-link {
+    display: inline-block; margin-top: 12px; font-size: 13px;
+    font-weight: 600; color: var(--accent); text-decoration: none;
+  }
+  .rc-link:hover { text-decoration: underline; }
+
+  /* ── HELPLINES ── */
+  #helplines { background: var(--bg); }
+  .helpline-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .helpline-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 22px;
+    border-left: 4px solid var(--danger);
+  }
+  .helpline-country { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .helpline-org { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .helpline-num { font-size: 20px; font-weight: 800; color: var(--danger); }
+  .helpline-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer-box {
+    background: #fffbeb; border: 1.5px solid #f6d860;
+    border-radius: 10px; padding: 18px 24px; margin-top: 40px;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .disc-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .disc-text { font-size: 13px; color: #7a5c00; line-height: 1.7; }
+  .disc-text strong { color: #5a4000; }
+
+  /* ── CHAT SECTION ── */
+  #chat { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .chat-wrapper {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; min-height: 540px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .chat-topbar {
+    background: var(--secondary); color: #fff;
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px; background: rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .chat-info { flex: 1; }
+  .chat-name { font-size: 15px; font-weight: 700; }
+  .chat-status { font-size: 12px; opacity: 0.8; }
+  .chat-online {
+    width: 8px; height: 8px; background: #68d391;
+    border-radius: 50%; flex-shrink: 0;
+  }
+  #root {
+    flex: 1; min-height: 480px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .chat-placeholder {
+    text-align: center; color: var(--muted);
+  }
+  .chat-placeholder p { font-size: 14px; margin-top: 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1a1d23; color: #a0aec0;
+    padding: 50px 40px 30px; border-top: 1px solid #2d3748;
+  }
+  .footer-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; padding-bottom: 40px;
+    border-bottom: 1px solid #2d3748; margin-bottom: 28px;
+  }
+  .footer-brand { font-size: 20px; font-weight: 700; color: #e2e8f0; margin-bottom: 10px; }
+  .footer-brand span { color: #a78bfa; }
+  .footer-tagline { font-size: 13px; color: #718096; line-height: 1.7; }
+  .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #e2e8f0; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { font-size: 13px; color: #718096; text-decoration: none; }
+  .footer-col ul li a:hover { color: #a78bfa; }
+  .footer-bottom { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .footer-copy { font-size: 12px; color: #4a5568; }
+  .footer-made { font-size: 11px; color: #4a5568; text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #2d3748; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .ibm-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #161616; border: 1px solid #393939;
+    padding: 4px 12px; border-radius: 4px; font-size: 12px; color: #8d8d8d;
+  }
+  .ibm-dot { width: 8px; height: 8px; background: #0f62fe; border-radius: 50%; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero-title { font-size: 28px; }
+    .hero-stats { gap: 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid > div:first-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <a class="nav-brand" href="#hero">Mind<span>Guru</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#helplines">Helplines</a></li>
+    <li><a href="#tech">Tech Stack</a></li>
+    <li><a href="#chat">AI Chat</a></li>
+  </ul>
+  <a class="nav-cta" href="#chat">Talk to MindGuru</a>
+</nav>
+
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-badge">Problem Statement #2 — IBM Hackathon</div>
+    <h1 class="hero-title">
+      Agentic AI for<br />
+      <span class="accent">Mental Health</span> Awareness<br />
+      &amp; <span class="accent2">Suicide Prevention</span>
+    </h1>
+    <p class="hero-desc">
+      MindGuru is an empathetic, proactive AI agent that detects distress signals early,
+      provides compassionate support, and connects individuals to the right human help —
+      powered by IBM Watson Orchestrate and RAG-based intelligence.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#chat">Talk to MindGuru AI</a>
+      <a class="btn-secondary" href="#how">See How It Works</a>
+    </div>
+
+    <div class="crisis-banner">
+      <div class="crisis-icon">
+        <svg><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path></svg>
+      </div>
+      <div>
+        <div class="crisis-title">If you are in immediate danger</div>
+        <div class="crisis-text">
+          Please call your local emergency services immediately.
+          <strong>India: iCall 9152987821</strong>  | 
+          <strong>US: 988 Suicide &amp; Crisis Lifeline</strong>  | 
+          <strong>UK: Samaritans 116 123</strong>
+           — This platform does not replace professional medical advice.
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">1 in 4</div>
+        <div class="stat-label">People affected by mental health<br />issues globally each year</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">700K+</div>
+        <div class="stat-label">Deaths by suicide annually<br />worldwide (WHO)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">&lt;50%</div>
+        <div class="stat-label">Of those affected receive<br />any treatment</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5×</div>
+        <div class="stat-label">Earlier detection potential<br />with AI-powered monitoring</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="container">
+    <div class="section-label">Core Capabilities</div>
+    <h2 class="section-title">Five Pillars of MindGuru</h2>
+    <p class="section-sub">
+      Every feature is built around a single mission: reach people before crisis strikes,
+      and make sure no one faces their darkest moments alone.
+    </p>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#f0ecff">
+          <svg fill="none" stroke="#7c5cd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </div>
+        <div class="fc-title">Awareness &amp; Education</div>
+        <div class="fc-desc">
+          Delivers evidence-based resources on mindfulness, coping strategies, breathing exercises,
+          and self-care routines — tailored to the user's emotional state in real-time.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#e8f4fd">
+          <svg fill="none" stroke="#3b82d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="fc-title">Early Detection (RAG)</div>
+        <div class="fc-desc">
+          Uses Retrieval-Augmented Generation to scan conversations and journal entries for
+          distress signals — anxiety markers, hopelessness language, and withdrawal patterns.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#e6fffa">
+          <svg fill="none" stroke="#0d7f7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <div class="fc-title">Empathetic Support</div>
+        <div class="fc-desc">
+          A conversational agent that listens actively, validates emotions, and responds
+          with compassion — never judgmental, always present.
+          <em style="color:var(--muted);font-size:12px;display:block;margin-top:8px">Not a substitute for professional medical advice.</em>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#fff5f5">
+          <svg fill="none" stroke="#e53e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="fc-title">Risk Prediction &amp; Prevention</div>
+        <div class="fc-desc">
+          Forecasts stress peaks based on behavioral patterns, suggests preventive strategies,
+          and issues consent-based alerts when high-risk signals are detected.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#f0fff4">
+          <svg fill="none" stroke="#2e7d57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div class="fc-title">Connect to Human Support</div>
+        <div class="fc-desc">
+          Seamlessly links users to verified helplines, licensed counselors, and peer
+          support communities for timely real-world intervention.
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="background:#fffbeb">
+          <svg fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div class="fc-title">Privacy &amp; Consent First</div>
+        <div class="fc-desc">
+          All monitoring and alerting requires explicit user consent. Data is anonymized,
+          never stored beyond session unless opted in — trust is foundational.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="how">
+  <div class="container">
+    <div class="section-label">Architecture</div>
+    <h2 class="section-title">How MindGuru Works</h2>
+    <p class="section-sub">
+      An agentic pipeline that moves from passive conversation to proactive, life-saving action —
+      all in real time.
+    </p>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <span class="step-tag tag-ai">Conversational AI</span>
+          <h3>User Engages via Natural Language</h3>
+          <p>The user types freely — about their day, feelings, fears, or anything on their mind.
+          IBM Watsonx foundation models understand context, tone, and nuance across languages.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <span class="step-tag tag-rag">RAG Pipeline</span>
+          <h3>Retrieval-Augmented Generation Scans for Distress</h3>
+          <p>The agent queries a curated knowledge base of clinical distress indicators, crisis
+          literature, and WHO guidelines to ground every response in evidence-based understanding.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <span class="step-tag tag-mind">Empathetic Response</span>
+          <h3>Empathetic, Non-Judgmental Response Generated</h3>
+          <p>IBM Langflow orchestrates an empathy-tuned response — validating feelings, offering
+          coping techniques, and guiding the user through breathing exercises or journaling prompts.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <span class="step-tag tag-alert">Risk Engine</span>
+          <h3>Risk Level Assessed &amp; Alert Triggered (with Consent)</h3>
+          <p>A risk-scoring model analyzes linguistic patterns (hopelessness, finality language,
+          withdrawal signals). If high-risk thresholds are crossed, a consent-aware alert is issued.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <span class="step-tag tag-human">Human Handoff</span>
+          <h3>Seamless Escalation to Human Professionals</h3>
+          <p>The agent provides verified helpline numbers, nearest counselors, and peer support
+          groups — ensuring the human connection is never more than one click away.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="tech">
+  <div class="container">
+    <div class="section-label">Technology</div>
+    <h2 class="section-title">Powered by IBM &amp; Industry-Leading Tools</h2>
+    <p class="section-sub">
+      Built on the mandatory IBM tech stack with complementary open-source components
+      for a production-grade mental health AI agent.
+    </p>
+    <div class="tech-grid">
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#0f62fe">IBM</div>
+        <div>
+          <div class="tech-name">IBM Watsonx Orchestrate</div>
+          <div class="tech-role">Agent orchestration &amp; workflows</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#7c5cd8">LF</div>
+        <div>
+          <div class="tech-name">IBM Langflow</div>
+          <div class="tech-role">Visual RAG pipeline builder</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#0043ce">Wx</div>
+        <div>
+          <div class="tech-name">IBM Watsonx.ai</div>
+          <div class="tech-role">Foundation models (Granite, LLaMA)</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#198038">VDB</div>
+        <div>
+          <div class="tech-name">Milvus / Weaviate</div>
+          <div class="tech-role">Vector DB for RAG retrieval</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#ee4a2b">Lc</div>
+        <div>
+          <div class="tech-name">LangChain</div>
+          <div class="tech-role">Retrieval chains &amp; memory</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#da1e28">IBM</div>
+        <div>
+          <div class="tech-name">IBM Watson NLU</div>
+          <div class="tech-role">Sentiment &amp; emotion analysis</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#1a1a2e">Py</div>
+        <div>
+          <div class="tech-name">Python / FastAPI</div>
+          <div class="tech-role">Backend services &amp; APIs</div>
+        </div>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-logo" style="background:#003087">
+          <svg width="16" height="16" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path></svg>
+        </div>
+        <div>
+          <div class="tech-name">IBM Cloud</div>
+          <div class="tech-role">Hosting, security &amp; compliance</div>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div style="margin-top:32px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;border-left:4px solid #0f62fe">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0f62fe;margin-bottom:8px">Live Integration</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">IBM Watson Orchestrate Agent — Active</div>
+      <div style="font-size:13px;color:var(--muted)">
+        Agent ID: <code style="background:#e8f0fe;padding:2px 8px;border-radius:4px;font-size:12px">75d3f732-84a7-437f-a7b0-0579abbd9016</code>
+          Region: <code style="background:#e8f0fe;padding:2px 8px;border-radius:4px;font-size:12px">au-syd</code>
+          Platform: <code style="background:#e8f0fe;padding:2px 8px;border-radius:4px;font-size:12px">IBM Cloud</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="resources">
+  <div class="container">
+    <div class="section-label">Self-Help Library</div>
+    <h2 class="section-title">Mental Health Resources</h2>
+    <p class="section-sub">
+      Evidence-based techniques and guides for managing stress, anxiety, depression, and building
+      long-term mental resilience.
+    </p>
+    <div class="resource-grid">
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:var(--teal)">Mindfulness</div>
+        <div class="rc-title">5-Minute Daily Meditation</div>
+        <div class="rc-desc">A beginner-friendly guided breathing and body scan technique to reduce cortisol and ground yourself in the present moment.</div>
+        <a class="rc-link" href="#">Explore Technique</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:var(--secondary)">Coping Strategies</div>
+        <div class="rc-title">The 5-4-3-2-1 Grounding Method</div>
+        <div class="rc-desc">A sensory awareness exercise proven to interrupt anxiety spirals. Identify 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.</div>
+        <a class="rc-link" href="#">Learn More</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:var(--accent)">Journaling</div>
+        <div class="rc-title">Expressive Writing for Healing</div>
+        <div class="rc-desc">Research by Dr. James Pennebaker shows writing about difficult experiences for 15–20 minutes reduces psychological distress significantly.</div>
+        <a class="rc-link" href="#">Start Journaling</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:var(--green)">Physical Wellness</div>
+        <div class="rc-title">Exercise as Medicine</div>
+        <div class="rc-desc">30 minutes of moderate exercise 3–5 times per week is as effective as antidepressants for mild-to-moderate depression (Harvard Medical School).</div>
+        <a class="rc-link" href="#">View Exercise Plans</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:#b7791f">Crisis Planning</div>
+        <div class="rc-title">Build Your Safety Plan</div>
+        <div class="rc-desc">A personal safety plan with warning signs, coping strategies, trusted contacts, and helplines — your roadmap for hard moments.</div>
+        <a class="rc-link" href="#">Create Safety Plan</a>
+      </div>
+
+      <div class="resource-card">
+        <div class="rc-category" style="color:var(--danger)">Understanding Depression</div>
+        <div class="rc-title">Recognizing the Signs in Yourself</div>
+        <div class="rc-desc">Persistent sadness, loss of interest, sleep changes, and cognitive fog — understanding symptoms is the first step toward healing.</div>
+        <a class="rc-link" href="#">Read the Guide</a>
+      </div>
+
+    </div>
+
+    <div class="disclaimer-box">
+      <div class="disc-icon">⚠</div>
+      <div class="disc-text">
+        <strong>Medical Disclaimer:</strong> MindGuru is an AI-powered awareness and support tool.
+        It is <strong>not a medical device</strong> and does not provide diagnosis, treatment, or professional
+        mental health care. Always consult a qualified mental health professional for clinical concerns.
+        In case of immediate danger to yourself or others, contact emergency services immediately.
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="helplines">
+  <div class="container">
+    <div class="section-label">Emergency Support</div>
+    <h2 class="section-title">Crisis Helplines &amp; Support Networks</h2>
+    <p class="section-sub">
+      You are never alone. Real humans are available 24/7 — trained, confidential, and ready to listen.
+    </p>
+    <div class="helpline-grid">
+
+      <div class="helpline-card">
+        <div class="helpline-country">India</div>
+        <div class="helpline-org">iCall (TISS)</div>
+        <div class="helpline-num">9152987821</div>
+        <div class="helpline-note">Mon–Sat, 8am–10pm | Free, confidential</div>
+      </div>
+
+      <div class="helpline-card">
+        <div class="helpline-country">India</div>
+        <div class="helpline-org">Vandrevala Foundation</div>
+        <div class="helpline-num">1860-2662-345</div>
+        <div class="helpline-note">24/7 | Free | Multilingual</div>
+      </div>
+
+      <div class="helpline-card">
+        <div class="helpline-country">United States</div>
+        <div class="helpline-org">988 Suicide &amp; Crisis Lifeline</div>
+        <div class="helpline-num">988</div>
+        <div class="helpline-note">24/7 | Call or text | Free</div>
+      </div>
+
+      <div class="helpline-card">
+        <div class="helpline-country">United Kingdom</div>
+        <div class="helpline-org">Samaritans</div>
+        <div class="helpline-num">116 123</div>
+        <div class="helpline-note">24/7 | Free from any phone</div>
+      </div>
+
+      <div class="helpline-card">
+        <div class="helpline-country">Australia</div>
+        <div class="helpline-org">Lifeline Australia</div>
+        <div class="helpline-num">13 11 14</div>
+        <div class="helpline-note">24/7 | Call or chat online</div>
+      </div>
+
+      <div class="helpline-card">
+        <div class="helpline-country">International</div>
+        <div class="helpline-org">International Association for Suicide Prevention</div>
+        <div class="helpline-num">iasp.info/resources</div>
+        <div class="helpline-note">Global directory of crisis centers</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="chat">
+  <div class="container">
+    <div class="section-label">Live AI Agent</div>
+    <h2 class="section-title">Talk to MindGuru</h2>
+    <p class="section-sub">
+      Our IBM Watson Orchestrate-powered agent is here to listen, support, and guide you.
+      Completely confidential. No judgment. Available 24/7.
+    </p>
+
+    <div class="chat-wrapper">
+      <div class="chat-topbar">
+        <div class="chat-avatar">
+          <svg width="18" height="18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <div class="chat-info">
+          <div class="chat-name">MindGuru AI</div>
+          <div class="chat-status">Powered by IBM Watson Orchestrate</div>
+        </div>
+        <div class="chat-online"></div>
+      </div>
+      <div id="root">
+        <div class="chat-placeholder">
+          <div style="width:48px;height:48px;background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto">
+            <svg width="24" height="24" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <p>IBM Watson Orchestrate agent loading…</p>
+          <p style="font-size:12px;margin-top:4px">Agent ID: 75d3f732-84a7-437f-a7b0-0579abbd9016</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--muted)">
+      By using this chat, you agree that this is an AI assistant and not a licensed therapist.
+      In a mental health emergency, please call your local crisis line immediately.
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Mind<span>Guru</span></div>
+      <div class="footer-tagline">
+        Agentic AI for Mental Health Awareness &amp; Suicide Prevention.
+        Built for IBM Hackathon — Problem Statement #2.
+      </div>
+      <div style="margin-top:16px">
+        <span class="ibm-badge"><span class="ibm-dot"></span>IBM Watsonx Powered</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#tech">Tech Stack</a></li>
+        <li><a href="#chat">AI Chat</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#resources">Self-Help Library</a></li>
+        <li><a href="#helplines">Crisis Helplines</a></li>
+        <li><a href="#">Safety Planning</a></li>
+        <li><a href="#">Mindfulness Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Medical Disclaimer</a></li>
+        <li><a href="#">Consent Settings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 MindGuru. Built with IBM Watsonx Orchestrate &amp; Langflow.</div>
+    <div class="footer-copy">Not a substitute for professional medical advice.</div>
+  </div>
+  <div class="footer-made">Made with IBM Bob</div>
+</footer>
+
+
+
+
+</body>
+</html>
